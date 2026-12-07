@@ -1,0 +1,21 @@
+/* /static/css/evaluar.css */
+/* pantallas de la carpeta pantallas/alumno (inicio y evaluar), mismo estilo sencillo del resto */
+.inicio-alumno,.evaluar-alumno{display:grid;gap:1rem;max-width:46rem}
+.turno{padding:1.1rem 1.3rem;background:var(--sel);border:1px solid var(--bd);border-radius:6px}
+.turno-grande{margin:0;font-size:1.3rem;font-weight:700}
+.guia{display:grid;gap:.5rem}
+.guia-card{background:var(--card);border:1px solid var(--bd);border-radius:6px}
+.guia-cab{display:flex;align-items:center;gap:.7rem;width:100%;padding:.7rem 1rem;text-align:left;color:var(--tx);background:none;border:0}
+.guia-num{font-weight:700;color:var(--ac)}
+.guia-cuerpo{display:none}
+.guia-card.abierta .guia-cuerpo{display:block}
+.guia-cuerpo p{padding:0 1rem 1rem;color:var(--mut)}
+.evaluar-alumno .filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.6rem}
+.evaluar-alumno #preguntas{display:grid;gap:.8rem;margin:0;padding:0;border:0}
+.evaluar-alumno fieldset{margin:0;padding:.8rem 1rem;background:var(--card);border:1px solid var(--bd);border-radius:6px}
+.evaluar-alumno .esc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.evaluar-alumno .esc label{position:relative;cursor:pointer}
+.evaluar-alumno .esc input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.evaluar-alumno .esc span{display:inline-grid;place-items:center;width:2.3rem;height:2.3rem;border:1px solid var(--bd);border-radius:50%}
+.evaluar-alumno .esc input:checked+span{color:#fff;background:var(--pri);border-color:var(--pri)}
+.evaluar-alumno .acciones{display:flex;justify-content:flex-end;gap:.5rem}

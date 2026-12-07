@@ -1,0 +1,35 @@
+<!-- /static/pantallas/alumno/evaluar.html -->
+<div class="evaluar-alumno">
+
+  <div class="filtros">
+    <select id="f-carrera" aria-label="Carrera" disabled></select>
+    <select id="f-grupo" aria-label="Grupo" disabled></select>
+    <select id="f-clase" aria-label="Materia y Profesor" disabled></select>
+  </div>
+
+  <p id="clase-info" class="sub"></p>
+
+  <p id="cuenta-eval">0 de 0 respondidas</p>
+  <div class="prog"><i style="width:0%"></i></div>
+
+  <form id="form-eval">
+    <fieldset id="preguntas" disabled></fieldset>
+
+    <label class="comentario">
+      Comentario (opcional)
+      <textarea name="comentario" maxlength="300" rows="3"
+                placeholder="Cuéntale a tu profesor qué te gusta y qué podría mejorar..."></textarea>
+    </label>
+
+    <div class="acciones">
+      <button class="btn verde" type="submit">Enviar evaluación</button>
+    </div>
+  </form>
+
+  <div id="gracias" class="turno" hidden>
+    <h2>¡Gracias por tu evaluación!</h2>
+    <p class="turno-grande" id="turno-num"></p>
+    <p class="sub">Tus respuestas se guardaron de forma anónima. Te regresamos a la pantalla de entrada…</p>
+  </div>
+
+</div>

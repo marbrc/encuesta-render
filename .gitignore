@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+   .venv/
+   .venv-1/
+   __pycache__/datos/

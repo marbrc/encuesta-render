@@ -1,0 +1,67 @@
+<!-- /static/pantallas/admin/grupos.html -->
+<div class="pg admin-catalogo">
+  <div class="cab">
+    <div class="cab-txt">
+      <div>
+        <h2>Grupos</h2>
+        <p class="sub">Registra y organiza los grupos de cada carrera <span class="total" id="g-total"></span></p>
+      </div>
+    </div>
+    <div class="cab-acc">
+      <button class="btn sec" id="g-papelera" type="button">Ver eliminados</button>
+      <button class="btn verde" id="g-nuevo" type="button">Nuevo grupo</button>
+    </div>
+  </div>
+
+  <form id="g-form" class="form-cat" hidden>
+    <h3 class="form-tit" id="g-titulo">Datos del grupo</h3>
+
+    <label>Clave del Grupo
+      <input name="clave" required placeholder="Ej. GTID241" pattern="[A-Z]{3,4}[0-9]{3}"
+             title="3 o 4 letras mayúsculas seguidas de 3 números (Ej. DSW123, MEC1234)"
+             oninput="this.value = this.value.toUpperCase()">
+    </label>
+
+    <label>Carrera
+      <select name="carrera" required>
+        <option value="">Selecciona</option>
+      </select>
+    </label>
+
+    <label>Cuatrimestre
+      <input type="number" name="cuatrimestre" min="1" max="11" placeholder="Ej. 4" required>
+    </label>
+
+    <label>Alumnos en el grupo
+      <input type="number" name="alumnos" min="1" max="100" step="1" placeholder="Ej. 30" required>
+    </label>
+
+    <div class="acciones">
+      <button class="btn sec" type="button" id="g-cancelar">Cancelar</button>
+      <button class="btn verde" type="submit">Guardar</button>
+    </div>
+  </form>
+
+  <div class="filtros-uno">
+    <label class="buscador" aria-label="Buscar grupo">
+      <input id="g-buscar" type="search" placeholder="Buscar clave, carrera o cuatrimestre…" autocomplete="off">
+    </label>
+  </div>
+
+  <div class="tabla-scroll">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Clave</th>
+          <th>Carrera</th>
+          <th>Cuatrimestre</th>
+          <th>Alumnos</th>
+          <th>Respondieron</th>
+          <th>Participación</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="g-tabla"></tbody>
+    </table>
+  </div>
+</div>

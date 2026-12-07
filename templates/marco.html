@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpinaUTNG</title>
+<link rel="icon" href="/static/img/logo-icono.png" type="image/png">
+<!-- el tema se pone antes de que cargue la pagina para que no parpadee en blanco -->
+<script>document.documentElement.dataset.tema = localStorage.getItem("tema") || "claro";</script>
+<link rel="stylesheet" href="/static/css/estilos.css">
+<link rel="stylesheet" href="/static/css/marco.css">
+<link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+
+<!-- EL MARCO: la barra de arriba y el menu NO cambian, solo cambia lo que hay dentro de #contenido -->
+<div id="marco" class="marco">
+
+  <!-- barra de arriba: los tres puntitos, el logo y tu cuenta -->
+  <header class="superior">
+    <button id="btn-menu" class="btn-menu" type="button" title="Ocultar menú" aria-label="Ocultar o mostrar el menú"><i data-icono="menu"></i></button>
+    <a class="marca" href="#admin/inicio">
+      <img src="/static/img/logo-opina.png" alt="OpinaUTNG">
+    </a>
+
+    <div class="cuenta-caja">
+      <button id="btn-cuenta" class="btn-cuenta" type="button" aria-haspopup="true">
+        <span id="cuenta-nombre"></span>
+        <i data-icono="abajo"></i>
+      </button>
+      <div id="menu-cuenta" class="menu-cuenta" hidden>
+        <button type="button" data-ruta="comun/cuenta">Mi cuenta</button>
+        <button type="button" data-ruta="comun/config">Configuración</button>
+        <hr>
+        <button type="button" data-salir class="salir">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="cuerpo">
+    <!-- el menu de la izquierda, las opciones las pone marco.js leyendo menus.js -->
+    <nav id="lateral" class="lateral" aria-label="Menú principal">
+      <div id="menu-op" class="ops"></div>
+    </nav>
+    <!-- en el celular el menu sale encima y esta sombra lo cierra al tocarla -->
+    <div id="velo" class="velo"></div>
+
+    <!-- aqui adentro el router mete cada pantalla -->
+    <main id="contenido" class="contenedor"></main>
+  </div>
+</div>
+
+<!-- la pantallita de cerrando sesión -->
+<div id="cerrando" class="cerrando" hidden>
+  <div class="cerrando-caja">
+    <img src="/static/img/logo-icono.png" alt="" width="56" height="56">
+    <div class="spinner"></div>
+    <p>Cerrando sesión…</p>
+  </div>
+</div>
+
+<script type="module" src="/static/js/nucleo/marco.js"></script>
+</body>
+</html>

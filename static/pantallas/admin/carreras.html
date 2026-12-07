@@ -1,0 +1,56 @@
+<!-- /static/pantallas/admin/carreras.html -->
+<div class="pg admin-catalogo">
+  <!-- el letrero de arriba, c-total lo llena carreras.js con cuantas carreras hay -->
+  <div class="cab">
+    <div class="cab-txt">
+      <div>
+        <h2>Carreras</h2>
+        <p class="sub">Registra y administra las carreras de la universidad <span class="total" id="c-total"></span></p>
+      </div>
+    </div>
+    <div class="cab-acc">
+      <button class="btn sec" id="c-papelera" type="button">Ver eliminados</button>
+      <button class="btn verde" id="c-nuevo" type="button">Nueva carrera</button>
+    </div>
+  </div>
+
+  <form id="c-form" class="form-cat" hidden>
+    <h3 class="form-tit" id="c-titulo">Datos de la carrera</h3>
+    <label>Nombre de la carrera
+      <input
+        name="nombre"
+        required
+        minlength="5"
+        maxlength="60"
+        placeholder="Ej. Desarrollo de Software Multiplataforma"
+        pattern="[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]*"
+        title="Debe empezar con mayúscula y solo llevar letras. Máximo 60 caracteres."
+        autocomplete="off">
+    </label>
+
+    <div class="acciones">
+      <button class="btn sec" type="button" id="c-cancelar">Cancelar</button>
+      <button class="btn verde" type="submit">Guardar</button>
+    </div>
+  </form>
+
+  <div class="filtros-uno">
+    <label class="buscador" aria-label="Buscar carrera">
+      <input id="c-buscar" type="search" placeholder="Buscar carrera…" autocomplete="off">
+    </label>
+  </div>
+
+  <div class="tabla-scroll">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Carrera</th>
+          <th>Grupos</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="c-tabla"></tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iniciar sesión · OpinaUTNG</title>
+<link rel="icon" href="/static/img/logo-icono.png" type="image/png">
+<script>document.documentElement.dataset.tema = localStorage.getItem("tema") || "claro";</script>
+<link rel="stylesheet" href="/static/css/estilos.css">
+<link rel="stylesheet" href="/static/css/acceso.css">
+</head>
+<body>
+<!-- la pagina de entrada del administrador: una tarjetita centrada con el logo: iniciar sesión y recuperar contraseña
+     login.js enseña una u otra segun el # (#login, #recuperar).
+     el registro de administradores ya no está aquí: se hace desde el panel (admin/registrar) -->
+<main class="entrada">
+
+  <div class="caja-form">
+      <img class="logo-form" src="/static/img/logo-opina.png" alt="OpinaUTNG">
+
+      <!-- ============ 1 INICIAR SESIÓN ============ -->
+      <form id="v-login" class="vista-form" novalidate>
+        <header>
+          <h2>Iniciar sesión</h2>
+          <p class="sub">Entra con tu correo y contraseña de administrador.</p>
+        </header>
+        <label>Correo
+          <input type="email" name="correo" required autocomplete="username" placeholder="tu.correo@utng.edu.mx">
+        </label>
+        <label>
+          <span class="fila-label">Contraseña <a href="#recuperar">¿La olvidaste?</a></span>
+          <span class="pw"><input type="password" name="clave" required autocomplete="current-password"><button type="button" class="ojo" aria-label="Ver contraseña"></button></span>
+        </label>
+        <label class="check"><input type="checkbox" name="recordar"> Mantener la sesión iniciada</label>
+        <p class="msg err" data-error hidden></p>
+        <button class="btn ancho">Entrar</button>
+      </form>
+
+      <!-- ============ 2 RECUPERAR CONTRASEÑA (3 pasos) ============ -->
+      <div id="v-recuperar" class="vista-form" hidden>
+        <header>
+          <a class="volver" href="#login"><i data-icono="izquierda"></i>Volver</a>
+          <h2>Recuperar contraseña</h2>
+          <ol class="pasos" id="pasos"><li class="on">Correo</li><li>Código</li><li>Contraseña nueva</li></ol>
+        </header>
+
+        <!-- paso 1, tu correo -->
+        <form id="rec-1" class="vista-form" novalidate>
+          <p class="sub">Escribe el correo de tu cuenta y te mandamos un código de 6 números.</p>
+          <label>Correo<input type="email" name="correo" required autocomplete="email"></label>
+          <p class="msg err" data-error hidden></p>
+          <button class="btn ancho">Mandar código</button>
+        </form>
+
+        <!-- paso 2, el codigo que te llego -->
+        <form id="rec-2" class="vista-form" novalidate hidden>
+          <p class="msg info" id="rec-aviso"></p>
+          <label>Código
+            <input class="campo-codigo" name="codigo" required inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="one-time-code" placeholder="000000">
+          </label>
+          <p class="msg err" data-error hidden></p>
+          <button class="btn ancho">Verificar código</button>
+          <p class="cambiar">¿No te llegó? <button class="link" type="button" id="reenviar">Mandar otro</button></p>
+        </form>
+
+        <!-- paso 3, la contraseña nueva -->
+        <form id="rec-3" class="vista-form" novalidate hidden>
+          <label>Contraseña nueva
+            <span class="pw"><input type="password" name="clave" required minlength="8" maxlength="20" autocomplete="new-password"><button type="button" class="ojo" aria-label="Ver contraseña"></button></span>
+            <span class="fuerza" id="fuerza-rec"><i></i><i></i><i></i><i></i></span>
+            <small class="ayuda">De 8 a 20 caracteres, con una mayúscula, una minúscula y un número.</small>
+          </label>
+          <label>Confirmar contraseña
+            <span class="pw"><input type="password" name="clave2" required autocomplete="new-password"><button type="button" class="ojo" aria-label="Ver contraseña"></button></span>
+          </label>
+          <p class="msg err" data-error hidden></p>
+          <button class="btn ancho">Guardar contraseña</button>
+        </form>
+      </div>
+
+      <p class="alumno-link">¿Eres alumno? <a href="/alumno">Entra con el código de tu grupo</a></p>
+</div>
+</main>
+<script type="module" src="/static/js/login.js"></script>
+</body>
+</html>

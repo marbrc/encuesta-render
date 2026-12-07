@@ -1,0 +1,42 @@
+<!-- /static/pantallas/admin/preguntas.html -->
+<div class="pg admin-catalogo">
+  <div class="cab">
+    <div class="cab-txt">
+      <div>
+        <h2>Preguntas de la encuesta</h2>
+        <p class="sub">Lo que van a responder los alumnos, del 5 al 10 <span class="total" id="p-total"></span></p>
+      </div>
+    </div>
+    <div class="cab-acc">
+      <button class="btn sec" id="p-papelera" type="button">Ver eliminados</button>
+      <button class="btn verde" id="p-nuevo" type="button">Nueva pregunta</button>
+    </div>
+  </div>
+
+  <p class="nota-caja"><i data-icono="info"></i><span>Las preguntas se guardan en la base de datos. Ninguna se borra:
+    al eliminar una se <b>desactiva</b> y deja de salirle a los alumnos, pero puedes recuperarla en
+    <b>Ver eliminados</b>.</span></p>
+
+  <form id="p-form" class="form-cat" hidden>
+    <h3 class="form-tit" id="p-titulo">Nueva pregunta</h3>
+
+    <label class="completo">Texto de la pregunta
+      <textarea name="texto" id="p-texto" rows="3" required minlength="10" maxlength="250"
+        placeholder="Ej. El docente expone los contenidos de manera clara..."></textarea>
+      <small class="ayuda">Mínimo 10 caracteres. <span id="p-cont">0/250</span></small>
+    </label>
+
+    <div class="acciones">
+      <button class="btn sec" type="button" id="p-cancelar">Cancelar</button>
+      <button class="btn verde" type="submit" id="p-guardar">Guardar</button>
+    </div>
+  </form>
+
+  <div class="filtros-uno">
+    <label class="buscador" aria-label="Buscar pregunta">
+      <input id="p-buscar" type="search" placeholder="Buscar en el texto de las preguntas…" autocomplete="off">
+    </label>
+  </div>
+
+  <ul id="p-lista" class="lista-preguntas"></ul>
+</div>

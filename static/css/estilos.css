@@ -1,0 +1,149 @@
+/* =====================================================================
+   estilos.css  ->  lo que comparten TODAS las paginas
+   Diseño sencillo: fondo gris clarito, tarjetas blancas con borde fino,
+   botones de colores normales y tablas con el encabezado azul marino.
+   El color principal es el azul.
+   ===================================================================== */
+
+/* ---------- colores (aqui se cambian todos) ---------- */
+:root{
+  --bg:#f4f6f9;     /* fondo de la pagina */
+  --card:#fff;      /* cajas blancas */
+  --tx:#222;        /* texto */
+  --mut:#6b7280;    /* texto gris */
+  --pri:#2272e8;    /* azul principal */
+  --ac:#1d5fc4;     /* azul de links */
+  --sel:#e8f0fe;    /* fondo azulito de lo seleccionado */
+  --bd:#dcdfe4;     /* bordes */
+  --hd:#0b2a5b;     /* azul marino (encabezado de las tablas) */
+  --in:#fff;        /* fondo de los campos */
+  --sutil:#f1f3f6;  /* gris muy clarito */
+  --bar:#2272e8;
+  --err:#c62828; --ok:#1e8449; --warn:#a76300;
+  --err-bg:#fdecec; --ok-bg:#e7f6ee; --warn-bg:#fff4e0;
+  color-scheme:light
+}
+/* los otros dos temas de Configuracion solo cambian los colores de arriba */
+[data-tema=oscuro]{--bg:#0d1626;--card:#142036;--tx:#e6ecf5;--mut:#9aa8bf;--pri:#4c8dff;--ac:#86b4ff;--sel:#1b3157;--bd:#26385a;--hd:#1f3a6b;--in:#101b2e;--sutil:#18253d;--bar:#4c8dff;--err:#ff8a80;--ok:#5fd394;--warn:#ffc266;--err-bg:#3a1d22;--ok-bg:#16322a;--warn-bg:#3a2d14;color-scheme:dark}
+[data-tema=negro]{--bg:#000;--card:#111;--tx:#ededed;--mut:#9a9a9a;--pri:#3b82f6;--ac:#7db0ff;--sel:#13233f;--bd:#262626;--hd:#16284a;--in:#0a0a0a;--sutil:#161616;--bar:#3b82f6;--err:#ff8a80;--ok:#5fd394;--warn:#ffc266;--err-bg:#2a1414;--ok-bg:#10261b;--warn-bg:#2a2010;color-scheme:dark}
+
+/* ---------- lo basico ---------- */
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--tx);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+h1,h2,h3{margin:0;line-height:1.25}
+h1,h2{font-size:1.4rem}
+h3{font-size:1.05rem}
+p{margin:0}
+a{color:var(--ac);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+img{max-width:100%}
+.sub,.nota{color:var(--mut);font-size:.9rem}
+.err{color:var(--err);font-size:.88rem}
+.ok{color:var(--ok);font-size:.88rem}
+/* los iconos del menu (<i data-icono>) toman el color del texto */
+i[data-icono]{display:inline-grid;place-items:center;width:1.15rem;height:1.15rem;flex:none;font-style:normal}
+i[data-icono] svg{width:100%;height:100%}
+
+/* ---------- BOTONES ----------
+   .btn          azul (el normal)
+   .btn.verde    agregar, guardar
+   .btn.amarillo modificar
+   .btn.rojo     eliminar
+   .btn.sec      blanco con borde (cancelar, cerrar)                     */
+.btn,.mini{display:inline-block;padding:.45rem 1rem;font-size:.92rem;color:#fff;background:var(--pri);border:1px solid var(--pri);border-radius:5px}
+.btn:hover,.mini:hover{filter:brightness(.92)}
+.btn:disabled,.mini:disabled{opacity:.5;cursor:not-allowed}
+.btn.verde,.mini.verde{background:#2f9e5e;border-color:#2f9e5e}
+.btn.rojo,.mini.rojo{background:#d9534f;border-color:#d9534f}
+.btn.amarillo,.mini.amarillo{color:#222;background:#f2b84b;border-color:#f2b84b}
+.btn.sec,.mini{color:var(--tx);background:var(--card);border-color:var(--bd)}
+.btn.ancho{width:100%}
+.btn.cargando{opacity:.6;pointer-events:none}
+/* los botoncitos de las tablas */
+.mini{padding:.22rem .7rem;font-size:.84rem}
+.mini.azul{color:#fff;background:var(--pri);border-color:var(--pri)}
+.mini.verde,.mini.rojo{color:#fff}
+.mini.amarillo{color:#222}
+.link{padding:0;color:var(--ac);background:none;border:0}
+.link:hover{text-decoration:underline}
+
+/* ---------- FORMULARIOS ---------- */
+label{display:grid;gap:.25rem;align-content:start;font-size:.9rem}
+input,select,textarea{width:100%;padding:.45rem .6rem;font:inherit;color:var(--tx);background:var(--in);border:1px solid var(--bd);border-radius:5px}
+textarea{min-height:5rem;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pri)}
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--pri)}
+.ayuda{font-size:.8rem;color:var(--mut)}
+.pw{position:relative;display:block}
+.pw input{padding-right:2.4rem}
+.ojo{position:absolute;right:.3rem;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:2rem;height:2rem;color:var(--mut);background:none;border:0}
+.fuerza{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.fuerza i{height:4px;background:var(--bd)}
+.fuerza[data-n="1"] i:nth-child(-n+1){background:var(--err)}
+.fuerza[data-n="2"] i:nth-child(-n+2){background:#e08a00}
+.fuerza[data-n="3"] i:nth-child(-n+3){background:#7cb342}
+.fuerza[data-n="4"] i{background:var(--ok)}
+.msg{padding:.5rem .8rem;font-size:.9rem;border-radius:5px}
+.msg.err{color:var(--err);background:var(--err-bg)}
+.msg.ok{color:var(--ok);background:var(--ok-bg)}
+.msg.info{color:var(--ac);background:var(--sel)}
+
+/* ---------- CAJAS Y TABLAS ---------- */
+.tarjeta,.pg-card{background:var(--card);border:1px solid var(--bd);border-radius:6px}
+.pg-card{display:grid;gap:1rem;padding:1.1rem 1.2rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+.tabla-scroll,.tabla-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--bd);border-radius:6px}
+.tabla th{padding:.6rem .9rem;text-align:left;white-space:nowrap;font-weight:600;color:#fff;background:var(--hd)}
+.tabla td{padding:.6rem .9rem;vertical-align:middle;border-bottom:1px solid var(--bd)}
+.tabla tbody tr:last-child td{border-bottom:0}
+.tabla tbody tr:hover td{background:var(--sutil)}
+.tabla .vacio{padding:1.5rem;text-align:center;color:var(--mut)}
+td.acciones-fila{display:table-cell;white-space:nowrap}
+td.acciones-fila>*+*{margin-left:.35rem}
+div.acciones-fila{display:flex;flex-wrap:wrap;gap:.35rem}
+
+/* etiquetitas: aqui son solo texto normal, sin cajitas */
+.chip{font-size:.9rem}
+.chip.clave{font-weight:600}
+.badge{font-size:.82rem;font-weight:600}
+.badge.ok{color:var(--ok)}.badge.gris{color:var(--mut)}.badge.warn{color:var(--warn)}
+.total{margin-left:.3rem;font-size:.85rem;color:var(--mut)}
+.total:not(:empty)::before{content:"("}.total:not(:empty)::after{content:")"}
+.prog{height:6px;background:var(--bd)}
+.prog i{display:block;width:0;height:100%;background:var(--pri)}
+.nota-prom{font-weight:700}
+.nota-prom.alta{color:var(--ok)}.nota-prom.media{color:var(--warn)}.nota-prom.baja{color:var(--err)}
+.avatar-mini{display:inline-grid;place-items:center;width:2rem;height:2rem;overflow:hidden;font-weight:700;color:var(--ac);background:var(--sel);border-radius:50%}
+.avatar-mini img{width:100%;height:100%;object-fit:cover}
+.persona{display:flex;align-items:center;gap:.6rem}
+
+/* =====================================================================
+   VENTANITAS EMERGENTES (modales) HECHAS A MANO, sin la etiqueta <dialog>
+     <div class="fondo-modal">         <- la capa oscura que tapa la pantalla
+       <div class="modal"> ... </div>  <- la cajita blanca de enmedio
+     </div>
+   El codigo que las arma esta en utiles.js (crearModal, confirmar, mostrarTexto)
+   ===================================================================== */
+.fondo-modal{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:1rem;background:#0008}
+.modal{width:min(25rem,100%);max-height:calc(100vh - 2rem);display:flex;flex-direction:column;overflow:hidden;background:var(--card);border-radius:8px}
+.modal-cuerpo{display:grid;gap:.5rem;padding:1.2rem 1.3rem}
+.modal-cuerpo p{color:var(--mut);font-size:.92rem}
+.modal-ico{display:none}
+.modal-botones{display:flex;justify-content:flex-end;gap:.6rem;padding:.8rem 1.3rem;background:var(--sutil);border-top:1px solid var(--bd)}
+.modal-ancho{width:min(48rem,100%)}
+.modal-cabeza{padding:1.1rem 1.3rem;border-bottom:1px solid var(--bd)}
+.modal-cabeza p{margin-top:.2rem;font-size:.9rem;color:var(--mut)}
+.modal-tabla{overflow:auto}
+.modal-texto{padding:.6rem;font-size:.88rem;word-break:break-all;background:var(--sutil);border:1px solid var(--bd);border-radius:5px;user-select:all}
+
+/* ---------- AVISOS QUE SALEN ABAJO ---------- */
+.avisos{position:fixed;right:1rem;bottom:1rem;z-index:200;display:grid;gap:.5rem;width:min(21rem,calc(100vw - 2rem))}
+.aviso{padding:.65rem .9rem;font-size:.9rem;background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--pri);border-radius:5px}
+.aviso.ok{border-left-color:var(--ok)}
+.aviso.err{border-left-color:var(--err)}
+.aviso i{display:none}
+.aviso.sale{opacity:0;transition:opacity .25s}
+.spinner{width:2rem;height:2rem;border:3px solid var(--bd);border-top-color:var(--pri);border-radius:50%;animation:gira .8s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}

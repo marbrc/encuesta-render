@@ -1,0 +1,18 @@
+ENCUESTA DOCENTE (OpinaUTNG) - version para Render + PostgreSQL
+
+Archivos que cambian respecto a tu version de SQL Server:
+  db.py             conexion a PostgreSQL y "traductor" de consultas (lee DATABASE_URL)
+  repositorio.py    mismas consultas, ajustadas a PostgreSQL
+  app.py            ya no usa pyodbc; crea la base sola al arrancar
+  bd_postgres.sql   la misma base de bd.sql pero en sintaxis de PostgreSQL
+  requirements.txt  flask, psycopg2-binary, gunicorn
+
+Variables de entorno en Render:
+  DATABASE_URL   la direccion de tu base en Neon (postgresql://...)
+  SECRET_KEY     una frase larga cualquiera (firma la sesion)
+  (NO pongas MAIL_USER ni MAIL_PASSWORD: Render gratis bloquea el correo)
+
+Build Command:  pip install -r requirements.txt
+Start Command:  gunicorn app:app --workers 1 --threads 4 --timeout 60
+
+Usuario inicial:  maarbrcs@gmail.com  /  123456789   (cambiala al entrar, en Mi cuenta)

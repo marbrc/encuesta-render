@@ -1,0 +1,68 @@
+/* ===== EL MARCO: barra arriba, menú a la izquierda y las pantallas a la derecha ===== */
+.marco{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.cuerpo{position:relative;flex:1;display:flex;min-height:0}
+
+/* ===== BARRA DE ARRIBA ===== */
+.superior{flex:none;display:flex;align-items:center;gap:.8rem;height:54px;padding:0 1rem 0 .75rem;background:var(--card);border-bottom:1px solid var(--bd);position:relative;z-index:20}
+/* las 3 rayitas que ocultan el menu */
+.btn-menu{display:grid;place-items:center;width:2.4rem;height:2.4rem;color:var(--mut);background:none;border:0}
+.btn-menu i[data-icono]{width:1.3rem;height:1.3rem}
+/* el logo (OpinaUTNG), es una sola imagen */
+.marca img{display:block;height:32px;width:auto}
+/* en los temas oscuros el nombre del logo es azul marino, por eso lleva fondito blanco */
+[data-tema=oscuro] .marca img,[data-tema=negro] .marca img{padding:3px 8px;background:#fff;border-radius:5px}
+/* tu nombre arriba a la derecha y su menucito */
+.cuenta-caja{position:relative;margin-left:auto}
+.btn-cuenta{display:flex;align-items:center;gap:.4rem;padding:.4rem .6rem;color:var(--tx);background:none;border:0}
+.btn-cuenta:hover{background:var(--sutil)}
+.btn-cuenta i[data-icono]{width:1rem;height:1rem;color:var(--mut)}
+.menu-cuenta{position:absolute;right:0;top:100%;z-index:30;display:grid;min-width:11rem;background:var(--card);border:1px solid var(--bd);border-radius:5px}
+.menu-cuenta button{padding:.55rem .9rem;text-align:left;color:var(--tx);background:none;border:0}
+.menu-cuenta button:hover{background:var(--sutil)}
+.menu-cuenta hr{width:100%;margin:0;border:0;border-top:1px solid var(--bd)}
+.menu-cuenta .salir{color:var(--err)}
+
+/* ===== MENÚ LATERAL ===== */
+/* una sola lista de botones, si no caben en la pantalla el menú se desliza con scroll (overflow-y:auto) */
+.lateral{flex:none;width:15rem;padding:.8rem;overflow:hidden;background:var(--card);border-right:1px solid var(--bd);transition:width .25s}
+.ops{display:flex;flex-direction:column;gap:6px;height:100%;overflow-x:hidden;overflow-y:auto;padding-right:2px}
+/* cada opcion es un botoncito grande con icono y texto, la elegida va en azul clarito */
+.op{display:flex;align-items:center;gap:.75rem;flex:none;width:100%;min-height:3rem;padding:.6rem .9rem;font-size:.95rem;white-space:nowrap;text-align:left;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:5px}
+.op i{display:grid;place-items:center;flex:none;width:1.3rem;height:1.3rem;color:var(--mut)}
+.op i svg{width:100%;height:100%}
+.op:hover{background:var(--sutil)}
+/* la opcion elegida se pinta toda de azul (fondo y borde del mismo color) con letra blanca */
+.op.activa{font-weight:600;color:#fff;background:#3b82f0;border-color:#3b82f0}
+.op.activa i{color:#fff}
+.op span{overflow:hidden;text-overflow:ellipsis}
+
+/* menú oculto (las 3 rayitas): se encoge y quedan solo los iconos */
+.marco.cerrado .lateral{width:4.4rem}
+.marco.cerrado .op{padding:.6rem 0;justify-content:center}
+.marco.cerrado .op span{display:none}
+
+.velo{display:none}
+
+/* ===== CONTENEDOR DONDE CAMBIAN LAS PANTALLAS ===== */
+/* la clase saliendo la pone el router, la pantalla se desvanece y al quitarla aparece la nueva */
+.contenedor{flex:1;min-width:0;overflow:auto;padding:1.8rem 2.2rem 3rem;transition:opacity .15s ease}
+.contenedor.saliendo{opacity:0}
+.contenedor>*{max-width:82rem;margin-inline:auto}
+
+/* ===== PANTALLITA DE CERRANDO SESIÓN ===== */
+.cerrando{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg)}
+.cerrando-caja{display:grid;justify-items:center;gap:1rem;text-align:center;color:var(--mut)}
+.spinner{width:2rem;height:2rem;border:3px solid var(--bd);border-top-color:var(--pri);border-radius:50%;animation:gira .8s linear infinite}
+
+/* ===== EN EL CELULAR el menu sale encima de todo ===== */
+@media(max-width:860px){
+  .superior{padding:0 .7rem 0 .4rem;gap:.5rem}
+  .lateral{position:absolute;left:0;top:0;bottom:0;z-index:15;width:15rem;transform:translateX(-100%);transition:transform .3s ease}
+  .marco.abierto .lateral{transform:none}
+  .marco.cerrado .lateral{width:15rem}
+  .marco.cerrado .op{padding:.6rem .9rem;justify-content:flex-start}
+  .marco.cerrado .op span{display:block}
+  .velo{position:absolute;inset:0;z-index:14;display:block;background:#0f172a66;opacity:0;pointer-events:none;transition:opacity .3s}
+  .marco.abierto .velo{opacity:1;pointer-events:auto}
+  .contenedor{padding:1.2rem 1rem 2.5rem}
+}

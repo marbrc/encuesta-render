@@ -1,0 +1,64 @@
+
+<div class="pg admin-inicio">
+
+  <!-- el saludo, el nombre y la fecha los pone inicio.js con la sesion de quien entro -->
+  <div class="saludo">
+    <div>
+      <h1><span id="a-saludo">Hola</span>, <span id="a-nombre"></span></h1>
+      <p class="sub">Así va la evaluación docente de este cuatrimestre.</p>
+    </div>
+    <p class="fecha"><span id="a-fecha"></span></p>
+  </div>
+
+  <!-- la franja con los numeros, cada uno es un boton que te lleva a su pantalla -->
+  <div class="kpis" id="a-resumen"></div>
+
+  <div class="dos-col">
+    <!-- cuantos alumnos de cada grupo ya contestaron -->
+    <section class="pg-card">
+      <header>
+        <h3>Avance por grupo</h3>
+        <button class="link" type="button" data-ruta="admin/grupos">Ver grupos</button>
+      </header>
+      <ul class="avance" id="a-avance"></ul>
+    </section>
+
+    <!-- lo que le falta al sistema para que los alumnos puedan contestar -->
+    <section class="pg-card">
+      <header><h3>Pendientes</h3></header>
+      <ul class="pendientes" id="a-pendientes"></ul>
+    </section>
+  </div>
+
+  <section class="pg-card" style="padding-bottom:.4rem">
+    <header>
+      <h3>Administradores</h3>
+      <button class="btn sec" type="button" data-ruta="admin/registrar">Registrar administrador</button>
+    </header>
+    <div class="tabla-scroll" style="box-shadow:none;border:0;border-radius:0;margin:0 -1.4rem">
+      <table class="tabla">
+        <thead>
+          <tr><th>Nombre</th><th>Correo</th><th>Estado</th><th>Acción</th></tr>
+        </thead>
+        <tbody id="a-admins"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pg-card" style="padding-bottom:.4rem">
+    <header>
+      <h3>Últimas evaluaciones</h3>
+      <button class="link" type="button" data-ruta="admin/reportes">Ver reportes</button>
+    </header>
+    <div class="tabla-scroll" style="box-shadow:none;border:0;border-radius:0;margin:0 -1.4rem">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Fecha</th><th>Grupo</th><th>Profesor</th><th>Materia</th><th>Promedio</th>
+          </tr>
+        </thead>
+        <tbody id="a-tabla"></tbody>
+      </table>
+    </div>
+  </section>
+</div>

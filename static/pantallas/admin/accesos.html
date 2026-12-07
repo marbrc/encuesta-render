@@ -1,0 +1,45 @@
+<!-- /static/pantallas/admin/accesos.html -->
+<div class="pg admin-accesos">
+  <div class="cab">
+    <div class="cab-txt">
+      <div>
+        <h2>Códigos de acceso</h2>
+        <p class="sub">Un código por clase para que solo evalúen quienes lo recibieron <span class="total" id="a-total"></span></p>
+      </div>
+    </div>
+    <button class="btn" id="a-todos" type="button">Generar los que faltan</button>
+  </div>
+
+  <div class="nota-caja">
+    <i data-icono="info"></i>
+    <div>
+      <p>Cada clase (grupo + materia + docente) tiene su propio código. El alumno abre el enlace o escribe el código y contesta sin cuenta, de forma anónima. Si regeneras un código, el anterior deja de funcionar. Si lo desactivas, el código se queda guardado y lo puedes reactivar.</p>
+      <p id="nota-enlace"></p>
+    </div>
+  </div>
+
+  <div class="filtros">
+    <label class="buscador" aria-label="Buscar"><input id="a-buscar" type="search" placeholder="Buscar grupo, materia o docente…"></label>
+    <select id="a-estado" aria-label="Estado del código">
+      <option value="">Todos los códigos</option>
+      <option value="activos">Solo activos</option>
+      <option value="desactivados">Solo desactivados</option>
+      <option value="sincodigo">Sin código</option>
+    </select>
+  </div>
+
+  <div class="tabla-scroll">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Grupo</th>
+          <th>Materia y docente</th>
+          <th>Contestaron</th>
+          <th>Código</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-accesos"></tbody>
+    </table>
+  </div>
+</div>
